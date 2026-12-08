@@ -18,38 +18,38 @@ const KEY = 'otto-habits-v1';
     ];
     const workoutPlans = [
       {id:'mon-strength',name:'mon · strength',kind:'climbing',exercises:[
-        {id:'half-crimp-hangs',name:'half-crimp hangs',kind:'timer-weight',sets:5,work:10,setRest:120,details:'Warm up fully first. 5 x 10 sec on a 20mm edge, starting at +5 lb. Rest 2 min. Stop each hang with about 3 sec left in the tank. Add 2.5 lb once every set feels solid.'},
-        {id:'strength-pullups',name:'pull-ups',kind:'weight-reps',sets:5,reps:3,restAfterCheck:150,details:'5x3 at bodyweight from a dead hang. Checking off a set starts a 2:30 rest. Add 2.5 lb once every set feels solid.'},
+        {id:'half-crimp-hangs',restAfterCheck:120,name:'half-crimp hangs',kind:'timer-weight',sets:5,work:10,setRest:120,details:'Warm up fully first. 5 x 10 sec on a 20mm edge, starting at +5 lb. Stop each hang with about 3 sec left in the tank. Add 2.5 lb once every set feels solid.'},
+        {id:'strength-pullups',name:'pull-ups',kind:'weight-reps',sets:5,reps:3,restAfterCheck:150,details:'5x3 at bodyweight from a dead hang. Add 2.5 lb once every set feels solid.'},
         {id:'hard-bouldering',name:'hard bouldering',kind:'timer',sets:1,duration:2700,details:'45-60 min, favoring small holds.'}
       ]},
       {id:'tue-legs-core',name:'tue · legs + row, core',kind:'gym',exercises:[
-        {id:'rdls',name:'romanian deadlift',kind:'weight-reps',sets:3,repHint:8,repRange:'5-8',details:'3 sets of 5-8 reps'},
-        {id:'split-squat',name:'split squat',kind:'weight-reps',sets:3,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps'},
-        {id:'leg-curls',name:'leg curls',kind:'weight-reps',sets:3,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps'},
-        {id:'row',name:'row',kind:'weight-reps',sets:3,repHint:10,repRange:'8-10',details:'3 sets of 8-10 reps'},
-        {id:'core-circuit',name:'body saw + side plank',kind:'circuit',sets:3,setRest:0,steps:[{label:'Body saw',seconds:30},{label:'Rest',seconds:45,rest:true},{label:'Side plank L',seconds:20},{label:'Switch',seconds:5,rest:true},{label:'Side plank R',seconds:20},{label:'Rest',seconds:45,rest:true}],details:'3 rounds: body saw 30 sec, rest 45 sec, side plank 15-20 sec each side, rest 45 sec. The timer runs the whole round and moves on to the next one.'},
-        {id:'hollow-hold',name:'hollow hold',kind:'timer',sets:3,duration:20,setRest:40,details:'3 x 15-20 sec, rest 40 sec.'},
-        {id:'dead-bug-pullover',name:'dumbbell dead bug pullover',kind:'weight-reps',sets:3,reps:6,details:'3x6 per side, starting at 8-10 lb. Lie on your back and hold one dumbbell over your chest with straight arms. Lower it behind your head as you extend one leg, keeping your lower back flat.'},
-        {id:'tuck-front-lever',name:'tuck front lever',kind:'reps',sets:3,reps:1,details:'3 attempts, then hanging knee raises.'},
-        {id:'hanging-knee-raises',name:'hanging knee raises',kind:'reps',sets:3,reps:8,details:'3x8'}
+        {id:'rdls',restAfterCheck:90,name:'romanian deadlift',kind:'weight-reps',sets:3,repHint:8,repRange:'5-8',details:'3 sets of 5-8 reps.'},
+        {id:'split-squat',restAfterCheck:90,name:'split squat',kind:'weight-reps',sets:3,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps.'},
+        {id:'leg-curls',restAfterCheck:90,name:'leg curls',kind:'weight-reps',sets:3,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps.'},
+        {id:'row',restAfterCheck:90,name:'row',kind:'weight-reps',sets:3,repHint:10,repRange:'8-10',details:'3 sets of 8-10 reps.'},
+        {id:'core-circuit',restAfterCheck:45,name:'body saw + side plank',kind:'circuit',sets:3,setRest:0,steps:[{label:'Body saw',seconds:30},{label:'Rest',seconds:45,rest:true},{label:'Side plank L',seconds:20},{label:'Switch',seconds:5,rest:true},{label:'Side plank R',seconds:20},{label:'Rest',seconds:45,rest:true}],details:'3 rounds: body saw 30 sec, then side plank 15-20 sec each side. The timer runs the whole round and moves on to the next one.'},
+        {id:'hollow-hold',restAfterCheck:40,name:'hollow hold',kind:'timer',sets:3,duration:20,setRest:40,details:'3 x 15-20 sec.'},
+        {id:'dead-bug-pullover',restAfterCheck:45,name:'dumbbell dead bug pullover',kind:'weight-reps',sets:3,reps:6,details:'3x6 per side, starting at 8-10 lb. Lie on your back and hold one dumbbell over your chest with straight arms. Lower it behind your head as you extend one leg, keeping your lower back flat.'},
+        {id:'tuck-front-lever',restAfterCheck:45,name:'tuck front lever',kind:'reps',sets:3,reps:1,details:'3 attempts, then hanging knee raises.'},
+        {id:'hanging-knee-raises',restAfterCheck:45,name:'hanging knee raises',kind:'reps',sets:3,reps:8,details:'3x8.'}
       ]},
       {id:'thu-endurance',name:'thu · endurance + pulling',kind:'climbing',exercises:[
-        {id:'open-hand-hangs',name:'open-hand hangs',kind:'timer-weight',sets:3,work:10,setRest:60,assisted:true,details:'3 x 10 sec, easy effort.'},
+        {id:'open-hand-hangs',restAfterCheck:60,name:'open-hand hangs',kind:'timer-weight',sets:3,work:10,setRest:60,assisted:true,details:'3 x 10 sec, easy effort.'},
         {id:'hard-bouldering',name:'hard bouldering',kind:'timer',sets:1,duration:1800,details:'30 min'},
-        {id:'four-by-fours',name:'4x4s',kind:'reps',sets:3,reps:4,restAfterCheck:240,details:'3 rounds: 4 problems around V3 back to back, then rest 4 min. Checking off a round starts the 4-minute rest timer.'},
-        {id:'assisted-pullups',name:'pull-ups',kind:'weight-reps',sets:3,restAfterCheck:150,assisted:true,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps with 15-20 lb of assistance. Checking off a set starts a 2:30 rest.'}
+        {id:'four-by-fours',name:'4x4s',kind:'reps',sets:3,reps:4,restAfterCheck:240,details:'3 rounds of 4 problems around V3 back to back.'},
+        {id:'assisted-pullups',name:'pull-ups',kind:'weight-reps',sets:3,restAfterCheck:150,assisted:true,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps with 15-20 lb of assistance.'}
       ]},
       {id:'fri-push-core',name:'fri · push + shoulders, core',kind:'gym',exercises:[
-        {id:'bench',name:'bench or push-ups',kind:'weight-reps',sets:3,repHint:10,repRange:'6-10',details:'About 60 min total, no climbing. 3 sets of 6-10 reps.'},
-        {id:'ohp',name:'overhead press',kind:'weight-reps',sets:3,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps'},
-        {id:'straight-arm-pulldown',name:'straight-arm cable pulldowns',kind:'weight-reps',sets:3,repHint:10,repRange:'8-10',details:'3 sets of 8-10 reps'},
-        {id:'reverse-fly',name:'reverse fly',kind:'weight-reps',sets:2,reps:12,details:'Reverse fly machine or cable reverse flys, 2x12.'},
-        {id:'tricep-pushdown',name:'tricep pushdowns',kind:'weight-reps',sets:3,repHint:12,repRange:'10-12',details:'3 sets of 10-12 reps'},
-        {id:'core-circuit',name:'body saw + side plank',kind:'circuit',sets:3,setRest:0,steps:[{label:'Body saw',seconds:30},{label:'Rest',seconds:45,rest:true},{label:'Side plank L',seconds:20},{label:'Switch',seconds:5,rest:true},{label:'Side plank R',seconds:20},{label:'Rest',seconds:45,rest:true}],details:'3 rounds: body saw 30 sec, rest 45 sec, side plank 15-20 sec each side, rest 45 sec. The timer runs the whole round and moves on to the next one.'},
-        {id:'hollow-hold',name:'hollow hold',kind:'timer',sets:3,duration:20,setRest:40,details:'3 x 15-20 sec, rest 40 sec.'},
-        {id:'dead-bug-pullover',name:'dumbbell dead bug pullover',kind:'weight-reps',sets:3,reps:6,details:'3x6 per side, starting at 8-10 lb. Lie on your back and hold one dumbbell over your chest with straight arms. Lower it behind your head as you extend one leg, keeping your lower back flat.'},
-        {id:'tuck-front-lever',name:'tuck front lever',kind:'reps',sets:3,reps:1,details:'3 attempts, then hanging knee raises.'},
-        {id:'hanging-knee-raises',name:'hanging knee raises',kind:'reps',sets:3,reps:8,details:'3x8'}
+        {id:'bench',restAfterCheck:90,name:'bench or push-ups',kind:'weight-reps',sets:3,repHint:10,repRange:'6-10',details:'About 60 min total, no climbing. 3 sets of 6-10 reps.'},
+        {id:'ohp',restAfterCheck:90,name:'overhead press',kind:'weight-reps',sets:3,repHint:8,repRange:'6-8',details:'3 sets of 6-8 reps.'},
+        {id:'straight-arm-pulldown',restAfterCheck:90,name:'straight-arm cable pulldowns',kind:'weight-reps',sets:3,repHint:10,repRange:'8-10',details:'3 sets of 8-10 reps.'},
+        {id:'reverse-fly',restAfterCheck:90,name:'reverse fly',kind:'weight-reps',sets:2,reps:12,details:'Reverse fly machine or cable reverse flys, 2x12.'},
+        {id:'tricep-pushdown',restAfterCheck:90,name:'tricep pushdowns',kind:'weight-reps',sets:3,repHint:12,repRange:'10-12',details:'3 sets of 10-12 reps.'},
+        {id:'core-circuit',restAfterCheck:45,name:'body saw + side plank',kind:'circuit',sets:3,setRest:0,steps:[{label:'Body saw',seconds:30},{label:'Rest',seconds:45,rest:true},{label:'Side plank L',seconds:20},{label:'Switch',seconds:5,rest:true},{label:'Side plank R',seconds:20},{label:'Rest',seconds:45,rest:true}],details:'3 rounds: body saw 30 sec, then side plank 15-20 sec each side. The timer runs the whole round and moves on to the next one.'},
+        {id:'hollow-hold',restAfterCheck:40,name:'hollow hold',kind:'timer',sets:3,duration:20,setRest:40,details:'3 x 15-20 sec.'},
+        {id:'dead-bug-pullover',restAfterCheck:45,name:'dumbbell dead bug pullover',kind:'weight-reps',sets:3,reps:6,details:'3x6 per side, starting at 8-10 lb. Lie on your back and hold one dumbbell over your chest with straight arms. Lower it behind your head as you extend one leg, keeping your lower back flat.'},
+        {id:'tuck-front-lever',restAfterCheck:45,name:'tuck front lever',kind:'reps',sets:3,reps:1,details:'3 attempts, then hanging knee raises.'},
+        {id:'hanging-knee-raises',restAfterCheck:45,name:'hanging knee raises',kind:'reps',sets:3,reps:8,details:'3x8.'}
       ]},
       {id:'abrahangs',name:'abrahangs',kind:'daily',daily:true,habitId:'seed-abrahangs',exercises:[
         {id:'half-crimp',name:'half crimp',kind:'interval',sets:1,reps:20,work:10,rest:20,details:'Half crimp x6, open three x6, half crimp front two x2, half crimp middle two x2, open front two x2, open middle two x2.'}
