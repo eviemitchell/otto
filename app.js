@@ -16,6 +16,7 @@ const KEY = 'otto-habits-v1';
       {id:'seed-draw',name:'draw',type:'weekly',target:2,icon:'✏️',color:palettes[4],entries:{}},
       {id:'seed-workout',name:'train',type:'weekly',target:4,icon:'🧗🏻‍♀️',color:palettes[4],entries:{}}
     ];
+    const CUSTOM_EXERCISE_REST = 90;
     const workoutPlans = [
       {id:'mon-strength',name:'mon · strength',kind:'climbing',exercises:[
         {id:'half-crimp-hangs',restAfterCheck:120,name:'half-crimp hangs',kind:'timer-weight',sets:5,work:10,setRest:120,details:'Warm up fully first. 5 x 10 sec on a 20mm edge, starting at +5 lb. Stop each hang with about 3 sec left in the tank. Add 2.5 lb once every set feels solid.'},
@@ -270,7 +271,7 @@ const KEY = 'otto-habits-v1';
       activeExerciseTimer={routineId:activeRoutineId,date:dateKey(selectedWorkoutDate),exerciseId,setIndex,phase:'work',round:0,endsAt:Date.now()+timerStepSeconds(exercise,record,0)*1000};
       if(!workoutTimerInterval)workoutTimerInterval=setInterval(tickWorkoutTimers,250);renderWorkoutMode();tickWorkoutTimers();
     }
-    function startCheckRest(routine,exerciseId,setIndex,session,record){const exercise=allRoutineExercises(routine).find(item=>item.id===exerciseId),restSeconds=Number(exercise?.restAfterCheck)||0;if(!record.done||!restSeconds)return;if(activeExerciseTimer?.phase==='check-rest'&&activeExerciseTimer.exerciseId===exerciseId)activeExerciseTimer=null;if(!session.exerciseSets[exerciseId].some(set=>!set.done))return;activeExerciseTimer={routineId:routine.id,date:dateKey(selectedWorkoutDate),exerciseId,setIndex,phase:'check-rest',round:0,endsAt:Date.now()+restSeconds*1000};if(!workoutTimerInterval)workoutTimerInterval=setInterval(tickWorkoutTimers,250);tickWorkoutTimers();}
+    function startCheckRest(routine,exerciseId,setIndex,session,record){const exercise=allRoutineExercises(routine).find(item=>item.id===exerciseId),restSeconds=Number(exercise?.restAfterCheck??(exercise?.id.startsWith('custom-')?CUSTOM_EXERCISE_REST:0))||0;if(!record.done||!restSeconds)return;if(activeExerciseTimer?.phase==='check-rest'&&activeExerciseTimer.exerciseId===exerciseId)activeExerciseTimer=null;if(!session.exerciseSets[exerciseId].some(set=>!set.done))return;activeExerciseTimer={routineId:routine.id,date:dateKey(selectedWorkoutDate),exerciseId,setIndex,phase:'check-rest',round:0,endsAt:Date.now()+restSeconds*1000};if(!workoutTimerInterval)workoutTimerInterval=setInterval(tickWorkoutTimers,250);tickWorkoutTimers();}
     function closeSetContextMenu(){const menu=$('#setContextMenu');menu.hidden=true;setContextTarget=null;}
     function showSetContextMenu(event,row){
       event.preventDefault();setContextTarget={exerciseId:row.dataset.setRow,setIndex:Number(row.dataset.setIndex)};
