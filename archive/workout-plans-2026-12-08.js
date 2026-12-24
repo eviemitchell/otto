@@ -1,12 +1,11 @@
-// Archived workout plans from Otto (app.js), replaced on 2026-12-08 by the
-// climbing strength / legs / endurance / push plan.
+// Archived workout plans from Otto, replaced on 2026-12-08 by the
+// climbing strength / legs / endurance / push plan. This is the old format, where each
+// routine listed its exercises inline; the app no longer reads this file.
 //
-// To restore one, copy its routine object back into the `workoutPlans` array in
-// app.js. Logged history is stored by routine id and exercise id in
-// localStorage ('otto-workouts-v1'), so restoring a routine with its original id
-// brings back its past sessions and completions.
-//
-// The daily 'abrahangs' routine was not archived; it is still in app.js.
+// To bring one back, recreate it with the in-app plan editor (Workouts > edit plan), or add it
+// to js/default-plan.js in the current format (exercises in `library`, routines listing ids).
+// Logged history is stored by routine id and exercise id, so reusing an exercise's original id
+// (for example 'repeaters' or 'density-hangs') brings back its past sessions on the Progress tab.
 
 const workoutPlans = [
   {id:'climbing-a',name:'projecting day',kind:'climbing',exercises:[
