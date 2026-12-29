@@ -8,6 +8,8 @@ const TIMER_KINDS = ['timer', 'interval', 'interval-weight', 'timer-weight', 'ci
 const DEFAULT_SET_REST = 60;
 const NEW_EXERCISE_REST = 90;
 const DEFAULT_INCREMENT = 2.5;
+/** Weight hint for a weighted exercise with no history and no starting weight. */
+const DEFAULT_START_WEIGHT = 5;
 
 /* ---------- dates ---------- */
 
@@ -291,6 +293,18 @@ function bestValue(history, metric) {
 }
 
 /** Most recent logged weight before a date, as a string ('' when none). */
+/**
+ * The weight to suggest for an exercise before a date: the progression suggestion, else the last logged weight,
+ * else the exercise's starting weight, else DEFAULT_START_WEIGHT. '' for exercises without a weight.
+ */
+function hintWeight(sessions, exercise, beforeDate) {
+  if (!hasWeight(exercise)) return '';
+  const suggestion = suggestWeight(sessions, exercise, beforeDate);
+  if (suggestion) return String(suggestion.weight);
+  const previous = previousWeight(sessions, exercise, beforeDate);
+  if (previous !== '') return previous;
+  return String(num(exercise.startWeight) ?? DEFAULT_START_WEIGHT);
+}
 function previousWeight(sessions, exercise, beforeDate) {
   const earlier = exerciseHistory(sessions, exercise).filter(entry => entry.date < beforeDate);
   for (let i = earlier.length - 1; i >= 0; i--) {
@@ -401,14 +415,14 @@ function trainingDayCounts(completions) {
 }
 
 const OTTO_CORE = {
-  WEEKDAYS, EXERCISE_KINDS, WEIGHT_KINDS, TIMER_KINDS, DEFAULT_SET_REST, NEW_EXERCISE_REST, DEFAULT_INCREMENT, METRICS,
+  WEEKDAYS, EXERCISE_KINDS, WEIGHT_KINDS, TIMER_KINDS, DEFAULT_SET_REST, NEW_EXERCISE_REST, DEFAULT_INCREMENT, DEFAULT_START_WEIGHT, METRICS,
   dateKey, dateFromKey, addDays, weekStart, weekDates, isoWeekday, formatClock, parseClock,
   parseRepTarget, repTargetText, repTarget, hasWeight, isTimed, setRestSeconds, progressionRule, normalizeExercise, exerciseSummary,
   emptyWorkoutData, migrateWorkoutData, validateWorkoutData, routineExercises, routinesUsing, routineDaysLabel, trainingDaysPerWeek, orderRoutinesForDate, isScheduledOn,
   applyStartingData, isStartingSession,
   blankSet, newSets, sessionKey, sessionDate,
   timerStepSeconds, nextUndoneSet, startWork, startCheckRest, circuitStep, isRestPhase, advanceTimer,
-  exerciseHistory, metricsFor, markBests, bestValue, previousWeight, suggestWeight, sessionTotals, summarizeSession,
+  exerciseHistory, metricsFor, markBests, bestValue, previousWeight, hintWeight, suggestWeight, sessionTotals, summarizeSession,
   habitCount, habitDayAchieved, habitStreaks, trainingDayCounts,
 };
 if (typeof module === 'object' && module.exports) module.exports = OTTO_CORE;

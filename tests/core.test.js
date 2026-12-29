@@ -213,3 +213,20 @@ test('wrist curls open both climbing days', () => {
   assert.equal(ids('thu-endurance'), 'wrist-curls');
   assert.equal(DEFAULT_PLAN.library['wrist-curls'].startWeight, 12);
 });
+
+test('every weighted exercise has a hint weight that logged weights override', () => {
+  const sessions = {};
+  core.applyStartingData([], { library: DEFAULT_PLAN.library, sessions }, STARTING_DATA);
+  for (const routine of DEFAULT_PLAN.routines) for (const id of routine.exerciseIds) {
+    const exercise = DEFAULT_PLAN.library[id];
+    if (core.hasWeight(exercise)) assert.notEqual(core.hintWeight(sessions, exercise, '2026-12-30'), '', id);
+  }
+  const lib = DEFAULT_PLAN.library;
+  assert.equal(core.hintWeight(sessions, lib.ohp, '2026-12-30'), '40', 'working max');
+  assert.equal(core.hintWeight(sessions, lib['dead-bug-pullover'], '2026-12-30'), '8', 'weight from the notes');
+  assert.equal(core.hintWeight(sessions, lib['leg-curls'], '2026-12-30'), '5', 'fallback');
+  assert.equal(core.hintWeight({}, { id: 'n', kind: 'weight-reps', sets: 1 }, '2026-12-30'), '5', 'new exercise falls back to 5 lb');
+  sessions['2027-01-05|tue-legs-core'] = { exerciseSets: { 'leg-curls': [{ done: true, weight: '30', reps: '6' }] } };
+  assert.equal(core.hintWeight(sessions, lib['leg-curls'], '2027-01-12'), '30', 'logged weight replaces the starting weight');
+  assert.equal(core.hintWeight(sessions, lib['hollow-hold'], '2026-12-30'), '', 'no weight for unweighted exercises');
+});
