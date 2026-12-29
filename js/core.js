@@ -104,14 +104,8 @@ function migrateWorkoutData(raw, defaultPlan) {
   }
   data.library = clone(defaultPlan.library);
   data.routines = clone(defaultPlan.routines);
-  const routineNames = isObject(source.routineNames) ? source.routineNames : {};
-  const exerciseNames = isObject(source.exerciseNames) ? source.exerciseNames : {};
+  // Names saved by the old rename feature are not carried over: the default plan's names were chosen after them.
   const customExercises = isObject(source.customExercises) ? source.customExercises : {};
-  for (const routine of data.routines) if (typeof routineNames[routine.id] === 'string' && routineNames[routine.id].trim()) routine.name = routineNames[routine.id].trim();
-  for (const names of Object.values(exerciseNames)) {
-    if (!isObject(names)) continue;
-    for (const [id, name] of Object.entries(names)) if (data.library[id] && typeof name === 'string' && name.trim()) data.library[id].name = name.trim();
-  }
   for (const [routineId, items] of Object.entries(customExercises)) {
     if (!Array.isArray(items)) continue;
     const routine = data.routines.find(item => item.id === routineId);

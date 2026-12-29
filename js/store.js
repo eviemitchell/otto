@@ -20,11 +20,24 @@ const seed = [
   { id: TRAINING_HABIT_ID, name: 'train', type: 'weekly', target: 4, icon: '🧗🏻‍♀️', color: palettes[4], entries: {} },
 ];
 
+resetSavedDataOnce();
 let habits = loadHabits();
 let workoutData = loadWorkoutData();
 applyStartingRecords();
 syncTrainingTarget();
 
+/**
+ * Clears everything saved before the plan editor and progress tracking, once per browser, so Otto
+ * starts from the default plan, the preset habits and STARTING_DATA. The light/dark theme is kept.
+ */
+function resetSavedDataOnce() {
+  const RESET_KEY = 'otto-reset-2026-12';
+  try {
+    if (localStorage.getItem(RESET_KEY)) return;
+    [KEY, OLD_KEY, WORKOUT_KEY, ARCHIVED_HABITS_KEY, SEED_VERSION_KEY, 'otto-starting-data-v1'].forEach(key => localStorage.removeItem(key));
+    localStorage.setItem(RESET_KEY, 'done');
+  } catch {}
+}
 /** Adds STARTING_DATA once per browser; later edits and deletions are left alone. */
 function applyStartingRecords() {
   const STARTING_DATA_KEY = 'otto-starting-data-v1';

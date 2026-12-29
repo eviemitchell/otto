@@ -21,7 +21,7 @@ test('parseClock reads seconds and m:ss', () => {
   assert.equal(core.parseClock('1:3x'), null);
 });
 
-test('migrating format 1 data keeps renames and custom exercises', () => {
+test('migrating format 1 data keeps custom exercises and uses the plan names', () => {
   const legacy = {
     completions: { '2026-12-07': { 'mon-strength': '2026-12-07' } },
     sessions: { '2026-12-07|mon-strength': { exerciseSets: { 'strength-pullups': setsOf(true) } } },
@@ -31,8 +31,8 @@ test('migrating format 1 data keeps renames and custom exercises', () => {
   };
   const data = core.migrateWorkoutData(legacy, DEFAULT_PLAN);
   assert.equal(data.version, 2);
-  assert.equal(data.routines.find(r => r.id === 'mon-strength').name, 'strength day');
-  assert.equal(data.library.rdls.name, 'RDL');
+  assert.equal(data.routines.find(r => r.id === 'mon-strength').name, 'climb: max strength, projecting');
+  assert.equal(data.library.rdls.name, 'romanian deadlift');
   assert.equal(data.library['custom-1'].setRest, core.NEW_EXERCISE_REST);
   assert.ok(data.routines.find(r => r.id === 'tue-legs-core').exerciseIds.includes('custom-1'));
   assert.ok(data.library['custom-2'], 'custom exercises from archived routines stay in the library');
