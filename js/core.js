@@ -155,6 +155,29 @@ function orderRoutinesForDate(routines, date, isDone) {
 }
 function isScheduledOn(routine, date) { return Boolean(routine.daily) || (routine.days || []).includes(isoWeekday(date)); }
 
+/**
+ * Adds starting records to saved data without overwriting anything already logged:
+ * habit entries only on empty days, and starting sessions only for exercises not yet in them.
+ */
+function applyStartingData(habits, data, starting) {
+  let changed = false;
+  for (const [habitId, entries] of Object.entries(starting.habitEntries || {})) {
+    const habit = habits.find(item => item.id === habitId); if (!habit) continue;
+    for (const [day, value] of Object.entries(entries)) if (habit.entries[day] == null) { habit.entries[day] = value; changed = true; }
+  }
+  for (const [key, exercises] of Object.entries(starting.sessions || {})) {
+    for (const [exerciseId, sets] of Object.entries(exercises)) {
+      if (!data.library[exerciseId]) continue;
+      const session = data.sessions[key] ||= { startedAt: null, finishedAt: null, exerciseSets: {} };
+      if (session.exerciseSets[exerciseId]) continue;
+      session.exerciseSets[exerciseId] = sets.map(([weight, reps]) => ({ done: true, weight: String(weight), reps: String(reps), seconds: '' }));
+      changed = true;
+    }
+  }
+  return changed;
+}
+function isStartingSession(key) { return /\|starting-/.test(key); }
+
 /* ---------- sessions ---------- */
 
 function blankSet(exercise) {
@@ -388,6 +411,7 @@ const OTTO_CORE = {
   dateKey, dateFromKey, addDays, weekStart, weekDates, isoWeekday, formatClock, parseClock,
   parseRepTarget, repTargetText, repTarget, hasWeight, isTimed, setRestSeconds, progressionRule, normalizeExercise, exerciseSummary,
   emptyWorkoutData, migrateWorkoutData, validateWorkoutData, routineExercises, routinesUsing, routineDaysLabel, trainingDaysPerWeek, orderRoutinesForDate, isScheduledOn,
+  applyStartingData, isStartingSession,
   blankSet, newSets, sessionKey, sessionDate,
   timerStepSeconds, nextUndoneSet, startWork, startCheckRest, circuitStep, isRestPhase, advanceTimer,
   exerciseHistory, metricsFor, markBests, bestValue, previousWeight, suggestWeight, sessionTotals, summarizeSession,

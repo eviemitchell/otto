@@ -22,7 +22,18 @@ const seed = [
 
 let habits = loadHabits();
 let workoutData = loadWorkoutData();
+applyStartingRecords();
 syncTrainingTarget();
+
+/** Adds STARTING_DATA once per browser; later edits and deletions are left alone. */
+function applyStartingRecords() {
+  const STARTING_DATA_KEY = 'otto-starting-data-v1';
+  try {
+    if (localStorage.getItem(STARTING_DATA_KEY)) return;
+    if (applyStartingData(habits, workoutData, STARTING_DATA)) { persist(); persistWorkouts(); }
+    localStorage.setItem(STARTING_DATA_KEY, 'done');
+  } catch {}
+}
 
 function loadHabits() {
   try {

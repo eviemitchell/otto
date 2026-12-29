@@ -38,7 +38,9 @@ function setWorkoutCompletion(routineId, done, date = selectedWorkoutDate) {
 }
 function weightHint(exercise) {
   const suggestion = suggestWeight(workoutData.sessions, exercise, dateKey(selectedWorkoutDate));
-  return suggestion ? String(suggestion.weight) : previousWeight(workoutData.sessions, exercise, dateKey(selectedWorkoutDate));
+  if (suggestion) return String(suggestion.weight);
+  const previous = previousWeight(workoutData.sessions, exercise, dateKey(selectedWorkoutDate));
+  return previous !== '' && previous != null ? previous : (exercise.startWeight != null ? String(exercise.startWeight) : '');
 }
 /** Weight hint for one set: the weight of an earlier set today, else the suggestion or last session's weight. */
 function setWeightHint(exercise, sets, index, fallback = weightHint(exercise)) {

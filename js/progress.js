@@ -95,6 +95,17 @@ function setSummary(exercise, set) {
   return '✓';
 }
 function openExerciseProgress(exerciseId) { progressExerciseId = exerciseId; progressMetric = null; renderExerciseProgress(); $('#progressPage').scrollTop = 0; }
+/** One chart point per day: the heaviest set of the day, or the day's totals for volume and reps. */
+function chartDays(history, metric) {
+  const days = [];
+  for (const entry of history) {
+    const day = days.at(-1);
+    if (day?.date !== entry.date) { days.push({ date: entry.date, value: entry[metric], isBest: entry.isBest }); continue; }
+    day.value = metric === 'topWeight' ? Math.max(day.value, entry[metric]) : day.value + entry[metric];
+    day.isBest ||= entry.isBest;
+  }
+  return days;
+}
 function renderExerciseProgress() {
   const exercise = workoutData.library[progressExerciseId]; if (!exercise) return;
   $('#progressBrowse').hidden = true; $('#progressDetail').hidden = false;
@@ -112,11 +123,11 @@ function renderExerciseProgress() {
   const sessions = markBests(allHistory, progressMetric).slice(-12).reverse().map(entry => {
     const sets = (workoutData.sessions[entry.key].exerciseSets[exercise.id] || []).filter(set => set.done);
     const routine = findRoutine(entry.key.split('|')[1]);
-    return `<li><span>${safe(shortDate(entry.date))}${routine ? `<small>${safe(routine.name)}</small>` : ''}</span><span class="session-sets">${safe(sets.map(set => setSummary(exercise, set)).join(' · '))}</span>${entry.isBest ? '<b class="best-tag">best</b>' : ''}</li>`;
+    return `<li><span>${safe(shortDate(entry.date))}${routine ? `<small>${safe(routine.name)}</small>` : isStartingSession(entry.key) ? '<small>starting point</small>' : ''}</span><span class="session-sets">${safe(sets.map(set => setSummary(exercise, set)).join(' · '))}</span>${entry.isBest ? '<b class="best-tag">best</b>' : ''}</li>`;
   }).join('');
   $('#progressDetailBody').innerHTML = `
     ${metrics.length > 1 ? `<div class="weekday-chips metric-chips" role="group" aria-label="Chart">${metrics.map(m => `<button class="chip" type="button" data-metric="${m}" aria-pressed="${m === progressMetric}">${safe(METRICS[m].label)}</button>`).join('')}</div>` : ''}
-    <section class="progress-card">${lineChart(history.map(entry => ({ x: dateFromKey(entry.date).getTime(), y: entry[progressMetric], highlight: entry.isBest, label: `${shortDate(entry.date)}: ${format(entry[progressMetric])}${entry.isBest ? ' (new best)' : ''}` })), { label: METRICS[progressMetric].label })}${history.some(entry => entry.isBest) ? '<p class="chart-legend"><i></i>new best</p>' : ''}</section>
+    <section class="progress-card">${lineChart(chartDays(history, progressMetric).map(entry => ({ x: dateFromKey(entry.date).getTime(), y: entry.value, highlight: entry.isBest, label: `${shortDate(entry.date)}: ${format(entry.value)}${entry.isBest ? ' (new best)' : ''}` })), { label: METRICS[progressMetric].label })}${history.some(entry => entry.isBest) ? '<p class="chart-legend"><i></i>new best</p>' : ''}</section>
     <div class="stat-row">
       <div class="summary-stat"><span>Best</span><strong>${best == null ? '–' : safe(format(best))}</strong>${bestEntry ? `<small>${safe(shortDate(bestEntry.date))}</small>` : ''}</div>
       <div class="summary-stat"><span>Last</span><strong>${last ? safe(format(last[progressMetric])) : '–'}</strong>${last ? `<small>${safe(shortDate(last.date))}</small>` : ''}</div>

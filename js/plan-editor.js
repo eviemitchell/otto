@@ -125,6 +125,7 @@ function openExerciseEditor({ exerciseId = null, routineId = null } = {}) {
   $('#exAssisted').checked = Boolean(exercise.assisted);
   $('#exProgression').value = progressionRule(exercise);
   $('#exIncrement').value = exercise.increment || DEFAULT_INCREMENT;
+  $('#exStartWeight').value = exercise.startWeight ?? '';
   $('#exDetails').value = exercise.details || '';
   $('#exSteps').innerHTML = (exercise.steps?.length ? exercise.steps : [{ label: 'Work', seconds: 30 }, { label: 'Rest', seconds: 30, rest: true }]).map(stepRowHtml).join('');
   $('#exerciseEditorError').textContent = '';
@@ -174,6 +175,11 @@ function readExerciseEditor(id) {
     const increment = Number($('#exIncrement').value);
     if (!(increment > 0)) throw new Error('The weight increase must be more than 0.');
     exercise.increment = increment;
+    const start = $('#exStartWeight').value.trim();
+    if (start !== '') {
+      if (!Number.isFinite(Number(start))) throw new Error('Enter the starting weight as a number.');
+      exercise.startWeight = Number(start);
+    }
   }
   const details = $('#exDetails').value.trim();
   if (details) exercise.details = details;

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../js/core.js');
-const DEFAULT_PLAN = require('../js/default-plan.js');
+const { DEFAULT_PLAN, STARTING_DATA } = require('../js/default-plan.js');
 
 const day = key => core.dateFromKey(key);
 const setsOf = (...done) => done.map(d => ({ done: d, weight: '', reps: '', seconds: '' }));
@@ -189,4 +189,27 @@ test('blank weights count as bodyweight', () => {
   assert.equal(entry.volume, 0);
   assert.equal(entry.totalReps, 6);
   assert.equal(core.suggestWeight(sessions, pullups, '2026-12-02').weight, 2.5, 'first added weight after bodyweight');
+});
+
+test('starting data is added once without overwriting logged records', () => {
+  const data = core.emptyWorkoutData(DEFAULT_PLAN);
+  const habits = [{ id: 'seed-weigh', entries: { '2026-09-15': 117 } }];
+  data.sessions['2026-12-29|starting-point'] = { exerciseSets: { rdls: [{ done: true, weight: '115', reps: '5' }] } };
+  assert.equal(core.applyStartingData(habits, data, STARTING_DATA), true);
+  assert.deepEqual(habits[0].entries, { '2026-04-14': 121, '2026-09-15': 117, '2026-12-29': 120 });
+  assert.equal(data.sessions['2026-12-29|starting-point'].exerciseSets.rdls[0].weight, '115', 'logged set kept');
+  assert.equal(data.sessions['2026-12-29|starting-point'].exerciseSets.bench[0].weight, '60');
+  assert.equal(core.applyStartingData(habits, data, STARTING_DATA), false, 'second run changes nothing');
+  core.validateWorkoutData(data);
+  const ohp = data.library.ohp;
+  assert.equal(core.exerciseHistory(data.sessions, ohp).at(-1).topWeight, 40, 'working set is the latest entry');
+  assert.equal(core.previousWeight(data.sessions, ohp, '2026-12-30'), '40', 'hint is the working weight, not the max');
+  assert.equal(core.previousWeight(data.sessions, data.library['strength-pullups'], '2026-12-30'), '9');
+});
+
+test('wrist curls open both climbing days', () => {
+  const ids = id => DEFAULT_PLAN.routines.find(r => r.id === id).exerciseIds[0];
+  assert.equal(ids('mon-strength'), 'wrist-curls');
+  assert.equal(ids('thu-endurance'), 'wrist-curls');
+  assert.equal(DEFAULT_PLAN.library['wrist-curls'].startWeight, 12);
 });
