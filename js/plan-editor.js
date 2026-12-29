@@ -52,7 +52,6 @@ function renderRoutinesEditor() {
       <p class="plan-note">${days ? `${days} training ${days === 1 ? 'day' : 'days'} a week, so the train habit aims for ${days}.` : 'Pick weekdays for your routines to set the train habit’s weekly target.'}</p>
     </section>
     <section class="plan-section"><div class="section-head"><h2>exercise library</h2><span class="eyebrow">${exercises.length} exercises</span></div>
-      <p class="plan-note">Each exercise has one history, even when several routines use it. Editing it here changes it everywhere.</p>
       <div class="plan-list">${exercises.map(exercise => {
         const used = routinesUsing(workoutData, exercise.id);
         return `<div class="plan-row"><button class="plan-row-main" type="button" data-edit-exercise="${safe(exercise.id)}"><strong>${safe(exercise.name)}</strong><span>${safe(exerciseSummary(exercise))} · ${used.length ? safe(used.map(r => r.name).join(', ')) : 'not in a routine'}</span></button></div>`;
